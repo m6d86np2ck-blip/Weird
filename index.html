@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تنظيف الرسائل وتوزيع الأرقام</title>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    background: white;
+    max-width: 900px;
+    width: 100%;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+h1 {
+    color: #333;
+    font-size: 2.5em;
+    margin-bottom: 10px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.subtitle {
+    color: #666;
+    font-size: 1.1em;
+}
+
+.content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin-bottom: 30px;
+}
+
+.section {
+    background: #f8f9fa;
+    padding: 25px;
+    border-radius: 10px;
+    border-left: 4px solid #667eea;
+}
+
+.section h2 {
+    color: #333;
+    margin-bottom: 15px;
+    font-size: 1.3em;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.section p {
+    color: #666;
+    margin-bottom: 15px;
+    font-size: 0.95em;
+    line-height: 1.6;
+}
+
+textarea {
+    width: 100%;
+    height: 150px;
+    padding: 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-family: 'Courier New', monospace;
+    font-size: 14px;
+    resize: vertical;
+    transition: border-color 0.3s;
+}
+
+textarea:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.input-group {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+}
+
+input[type="number"] {
+    flex: 1;
+    min-width: 150px;
+    padding: 12px 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: border-color 0.3s;
+}
+
+input[type="number"]:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+button {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    flex: 1;
+    justify-content: center;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+.btn-danger {
+    background: #ff6b6b;
+    color: white;
+    flex: 1;
+    justify-content: center;
+}
+
+.btn-danger:hover {
+    background: #ff5252;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(255, 107, 107, 0.3);
+}
+
+.button-group {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+@media (max-width: 768px) {
+    .content {
+        grid-template-columns: 1fr;
+    }
+    
+    h1 {
+        font-size: 1.8em;
+    }
+    
+    .button-group {
+        flex-direction: column;
+    }
+    
+    button {
+        width: 100%;
+    }
+}
+
+.result-section {
+    background: #f8f9fa;
+    padding: 25px;
+    border-radius: 10px;
+    border: 2px solid #e0e0e0;
+    margin-top: 30px;
+}
+
+.result-section h3 {
+    color: #333;
+    margin-bottom: 15px;
+    font-size: 1.2em;
+}
+
+#result {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    border: 1px solid #e0e0e0;
+    white-space: pre-wrap;
+    word-break: break-word;
+    font-family: 'Courier New', monospace;
+    font-size: 14px;
+    min-height: 100px;
+    color: #333;
+    line-height: 1.8;
+}
+
+.result-empty {
+    color: #999;
+    font-style: italic;
+}
+
+.stats {
+    display: flex;
+    gap: 15px;
+    margin-top: 15px;
+    flex-wrap: wrap;
+}
+
+.stat {
+    background: white;
+    padding: 15px 20px;
+    border-radius: 8px;
+    border-left: 3px solid #667eea;
+    flex: 1;
+    min-width: 150px;
+}
+
+.stat-label {
+    color: #666;
+    font-size: 0.9em;
+    margin-bottom: 5px;
+}
+
+.stat-value {
+    color: #667eea;
+    font-size: 1.5em;
+    font-weight: bold;
+}
+
+.footer {
+    text-align: center;
+    margin-top: 40px;
+    color: #999;
+    border-top: 1px solid #e0e0e0;
+    padding-top: 20px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>🧹 تنظيف الرسائل وتوزيع الأرقام</h1>
+        <p class="subtitle">أداة قوية لاستخراج الأسماء من رسائل WhatsApp وتوزيع الأرقام عليها</p>
+    </header>
+
+    <div class="content">
+        <div class="section">
+            <h2>📝 الخطوة 1: التنظيف</h2>
+            <p>الصق رسائل واتساب المرسومة</p>
+            <textarea id="input" placeholder="الصق رسائل واتساب هنا بصيغة:
+الوقت: الاسم: الرسالة
+..."></textarea>
+            <button class="btn-primary" onclick="cleanText()">🧹 تنظيف الرسائل</button>
+        </div>
+
+        <div class="section">
+            <h2>🔢 الخطوة 2: التوزيع</h2>
+            <p>حدد نطاق الأرقام للتوزيع</p>
+            <div class="input-group">
+                <input type="number" id="start" placeholder="أول رقم" value="1">
+                <input type="number" id="end" placeholder="آخر رقم" value="100">
+            </div>
+            <div class="button-group">
+                <button class="btn-primary" onclick="distribute()">📊 توزيع الأرقام</button>
+                <button class="btn-danger" onclick="clearAll()">🗑️ مسح الكل</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="stats">
+        <div class="stat">
+            <div class="stat-label">عدد الأسماء المستخرجة</div>
+            <div class="stat-value" id="nameCount">0</div>
+        </div>
+        <div class="stat">
+            <div class="stat-label">عدد الأرقام المستخدمة</div>
+            <div class="stat-value" id="numberCount">0</div>
+        </div>
+    </div>
+
+    <div class="result-section">
+        <h3>📋 النتيجة ��لنهائية</h3>
+        <div id="result" class="result-empty">سيظهر الناتج هنا...</div>
+    </div>
+
+    <div class="footer">
+        <p>✨ تم إنشاء هذه الأداة لتسهيل عملية استخراج وتنظيم البيانات</p>
+    </div>
+</div>
+
+<script>
+let cleanedNames = [];
+
+function cleanText() {
+    const input = document.getElementById("input").value;
+    
+    if (!input.trim()) {
+        alert("الرجاء إدخال بيانات!");
+        return;
+    }
+
+    let lines = input.split("\n");
+    cleanedNames = [];
+
+    for (let line of lines) {
+        let parts = line.split(":");
+        if (parts.length > 1) {
+            let name = parts[parts.length - 1].trim();
+            if (name) {
+                cleanedNames.push(name);
+            }
+        }
+    }
+
+    if (cleanedNames.length === 0) {
+        alert("لم يتم العثور على أسماء!");
+        return;
+    }
+
+    let output = "✅ الأسماء المستخرجة:\n";
+    output += "═".repeat(40) + "\n";
+    cleanedNames.forEach((name, index) => {
+        output += (index + 1) + ". " + name + "\n";
+    });
+
+    document.getElementById("result").textContent = output;
+    document.getElementById("result").classList.remove("result-empty");
+    document.getElementById("nameCount").textContent = cleanedNames.length;
+    document.getElementById("numberCount").textContent = "0";
+
+    alert("✅ تم استخراج " + cleanedNames.length + " اسم");
+}
+
+function distribute() {
+    if (cleanedNames.length === 0) {
+        alert("الرجاء تنظيف الرسائل أولاً!");
+        return;
+    }
+
+    const start = parseInt(document.getElementById("start").value);
+    const end = parseInt(document.getElementById("end").value);
+
+    if (isNaN(start) || isNaN(end)) {
+        alert("الرجاء إدخال أرقام صحيحة!");
+        return;
+    }
+
+    if (start > end) {
+        alert("أول رقم يجب أن يكون أصغر من آخر رقم!");
+        return;
+    }
+
+    let current = start;
+    let output = "📊 توزيع الأرقام على الأسماء:\n";
+    output += "═".repeat(40) + "\n\n";
+
+    let numbersUsed = 0;
+
+    cleanedNames.forEach((name, index) => {
+        let nums = [];
+
+        for(let i = 0; i < 2 && current <= end; i++){
+            nums.push(current++);
+            numbersUsed++;
+        }
+
+        if (nums.length > 0) {
+            output += (index + 1) + ". " + name + " : " + nums.join(" - ") + "\n";
+        }
+    });
+
+    document.getElementById("result").textContent = output;
+    document.getElementById("result").classList.remove("result-empty");
+    document.getElementById("numberCount").textContent = numbersUsed;
+
+    alert("✅ تم توزيع " + numbersUsed + " رقم على " + cleanedNames.length + " اسم");
+}
+
+function clearAll() {
+    document.getElementById("input").value = "";
+    document.getElementById("start").value = "1";
+    document.getElementById("end").value = "100";
+    document.getElementById("result").textContent = "سيظهر الناتج هنا...";
+    document.getElementById("result").classList.add("result-empty");
+    document.getElementById("nameCount").textContent = "0";
+    document.getElementById("numberCount").textContent = "0";
+    cleanedNames = [];
+}
+</script>
+
+</body>
+</html>
