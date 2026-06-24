@@ -301,7 +301,7 @@ button {
     </div>
 
     <div class="result-section">
-        <h3>📋 النتيجة ��لنهائية</h3>
+        <h3>📋 النتيجة النهائية</h3>
         <div id="result" class="result-empty">سيظهر الناتج هنا...</div>
     </div>
 
@@ -372,22 +372,38 @@ function distribute() {
         return;
     }
 
+    const totalNumbers = end - start + 1;
+    const totalPeople = cleanedNames.length;
+    
+    // حساب عدد الأشخاص الذين سيحصلون على رقمين
+    const peopleWithTwoNumbers = totalNumbers % totalPeople === 0 ? 0 : totalNumbers % totalPeople;
+    
     let current = start;
     let output = "📊 توزيع الأرقام على الأسماء:\n";
     output += "═".repeat(40) + "\n\n";
-
     let numbersUsed = 0;
 
     cleanedNames.forEach((name, index) => {
         let nums = [];
 
-        for(let i = 0; i < 2 && current <= end; i++){
-            nums.push(current++);
-            numbersUsed++;
-        }
-
-        if (nums.length > 0) {
+        // الأشخاص الأوائل يحصلون على رقمين حتى ننهي الأرقام الزائدة
+        if (index < peopleWithTwoNumbers) {
+            if (current <= end) {
+                nums.push(current++);
+                numbersUsed++;
+            }
+            if (current <= end) {
+                nums.push(current++);
+                numbersUsed++;
+            }
             output += (index + 1) + ". " + name + " : " + nums.join(" - ") + "\n";
+        } else {
+            // الباقي يحصلون على رقم واحد
+            if (current <= end) {
+                nums.push(current++);
+                numbersUsed++;
+            }
+            output += (index + 1) + ". " + name + " : " + (nums.length > 0 ? nums[0] : "لا يوجد") + "\n";
         }
     });
 
